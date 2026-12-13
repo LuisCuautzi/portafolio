@@ -1,0 +1,32 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  proyecto: CollectionEntry<"proyectos">;
+}
+
+const { proyecto } = Astro.props;
+const { titulo, descripcion, portada, stack, tipo } = proyecto.data;
+---
+
+<a
+  href={`/proyectos/${proyecto.id}`}
+  class="group block overflow-hidden rounded-xl border border-slate-200 transition hover:-translate-y-1 hover:border-indigo-500 dark:border-slate-800"
+>
+  <Image src={portada} alt={titulo} width={800} class="aspect-video w-full object-cover" />
+
+  <div class="p-5">
+    {tipo === "cliente" && (
+      <span class="text-xs font-medium text-emerald-500">Proyecto con cliente real</span>
+    )}
+    <h3 class="mt-1 font-semibold group-hover:text-indigo-500">{titulo}</h3>
+    <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">{descripcion}</p>
+
+    <ul class="mt-4 flex flex-wrap gap-2">
+      {stack.map((tech) => (
+        <li class="rounded bg-slate-100 px-2 py-0.5 text-xs dark:bg-slate-800">{tech}</li>
+      ))}
+    </ul>
+  </div>
+</a>

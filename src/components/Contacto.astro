@@ -1,0 +1,73 @@
+---
+const ACCESS_KEY = "44f4d73d-eb97-40b6-8b4b-296a6bf8b8c6";
+---
+
+<section id="contacto" class="py-16">
+  <h2 class="text-2xl font-bold">Contacto</h2>
+  <p class="mt-3 text-slate-600 dark:text-slate-400">
+    ¿Tienes un proyecto o una vacante? Escríbeme y te respondo pronto.
+  </p>
+
+  <form id="form-contacto" class="mt-8 grid max-w-xl gap-4">
+    <input type="hidden" name="access_key" value={ACCESS_KEY} />
+    <input type="hidden" name="subject" value="Nuevo mensaje desde el portafolio" />
+    <input type="checkbox" name="botcheck" class="hidden" />
+
+    <input
+      type="text" name="name" required placeholder="Tu nombre"
+      class="rounded-lg border border-slate-300 bg-transparent px-4 py-3 focus:border-indigo-500 focus:outline-none dark:border-slate-700"
+    />
+    <input
+      type="email" name="email" required placeholder="Tu correo"
+      class="rounded-lg border border-slate-300 bg-transparent px-4 py-3 focus:border-indigo-500 focus:outline-none dark:border-slate-700"
+    />
+    <textarea
+      name="message" required rows="5" placeholder="Tu mensaje"
+      class="rounded-lg border border-slate-300 bg-transparent px-4 py-3 focus:border-indigo-500 focus:outline-none dark:border-slate-700"
+    ></textarea>
+
+    <button
+      type="submit"
+      class="rounded-lg bg-indigo-500 px-5 py-3 font-medium text-white hover:bg-indigo-600 disabled:opacity-50"
+    >
+      Enviar mensaje
+    </button>
+
+    <p id="form-estado" class="text-sm"></p>
+  </form>
+</section>
+
+<script>
+  const form = document.getElementById("form-contacto") as HTMLFormElement;
+  const estado = document.getElementById("form-estado")!;
+  const boton = form.querySelector("button")!;
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    boton.disabled = true;
+    boton.textContent = "Enviando...";
+    estado.textContent = "";
+
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: new FormData(form),
+      });
+      const data = await res.json();
+
+      if (data.success) {
+        estado.textContent = "¡Mensaje enviado! Te respondo pronto.";
+        estado.className = "text-sm text-emerald-500";
+        form.reset();
+      } else {
+        throw new Error(data.message);
+      }
+    } catch {
+      estado.textContent = "No se pudo enviar. Intenta de nuevo o escríbeme directo por correo.";
+      estado.className = "text-sm text-red-500";
+    } finally {
+      boton.disabled = false;
+      boton.textContent = "Enviar mensaje";
+    }
+  });
+</script>
