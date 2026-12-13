@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gerardo-cuautzi.pages.dev/sitemap-index.xml
+Sitemap: https://gerardo-cuautzi.lsanchezcuautzi.workers.dev/sitemap-index.xml
