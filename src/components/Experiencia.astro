@@ -1,22 +1,39 @@
 ---
 const trabajos = [
   {
-    puesto: "Desarrollador web",
+    puesto: "Desarrollador Full Stack",
     empresa: "Framelova",
-    periodo: "2024 — Actual",
+    periodo: "Jun 2025 — Actualidad",
     logros: [
-      "Sistema de vacaciones y recursos humanos con Laravel, Inertia y React",
-      "Sistema de incidencias de asistencia con exportación a Excel",
-      "Mantenimiento de un sistema legacy en PHP y Vue.js para un despacho jurídico",
+      "Desarrollo de proyectos web para distintos clientes empresariales con Laravel, Inertia.js y React.",
+      "Mantenimiento y evolución de un sistema para un bufete de abogados en PHP con componentes en Vue.js.",
+      "Web scraping para la extracción y el procesamiento automatizado de datos.",
+      "Integración con la API de WhatsApp Business y con APIs de facturación electrónica (CFDI).",
     ],
+    stack: ["Laravel", "React", "Inertia.js", "PHP", "Vue.js", "MySQL"],
   },
   {
-    puesto: "Desarrollador freelance",
-    empresa: "Proyectos independientes",
-    periodo: "2026",
+    puesto: "Desarrollador .NET (on-site)",
+    empresa: "Framelova · proveedor en Autotek",
+    periodo: "Nov 2024 — May 2025",
     logros: [
-      "Sitio web con panel de administración para un taller artesanal en Amozoc, Puebla",
+      "Sistema de control de asistencia completo: chequeos diarios, gestión de excepciones y reportes.",
+      "Arquitectura MVC con .NET, C# y JavaScript para la lógica de negocio y la interfaz.",
+      "Diseño y administración de la base de datos relacional de asistencias.",
     ],
+    stack: [".NET", "C#", "JavaScript", "SQL Server", "GitLab"],
+  },
+  {
+    puesto: "Analista Programador",
+    empresa: "Grupo Autofin México",
+    periodo: "Jul 2023 — Jul 2024",
+    logros: [
+      "Nuevos módulos para la plataforma oficial con ASP.NET, servicios SOAP/REST y Bootstrap.",
+      "Módulo de agendamiento de citas para mejorar la gestión de tiempos y recursos.",
+      "Migración de una aplicación de escritorio a web con ASP.NET Core, C# y Angular.",
+      "Participación en un sistema de firma autógrafa digital y una tarjeta virtual para empleados.",
+    ],
+    stack: ["ASP.NET", "C#", "Angular", "SQL Server", "SOAP", "REST"],
   },
 ];
 ---
@@ -26,7 +43,7 @@ const trabajos = [
 
   <ol class="mt-8 space-y-10 border-l border-slate-200 dark:border-slate-800">
     {trabajos.map((t) => (
-      <li class="relative pl-8">
+      <li class="relative pl-6 sm:pl-8">
         <span class="absolute -left-1.5 top-1.5 h-3 w-3 rounded-full bg-indigo-500"></span>
         <p class="text-sm text-slate-500">{t.periodo}</p>
         <h3 class="mt-1 font-semibold">
@@ -34,6 +51,11 @@ const trabajos = [
         </h3>
         <ul class="mt-3 list-disc space-y-1 pl-5 text-slate-600 dark:text-slate-400">
           {t.logros.map((l) => <li>{l}</li>)}
+        </ul>
+        <ul class="mt-3 flex flex-wrap gap-2">
+          {t.stack.map((tech) => (
+            <li class="rounded bg-slate-100 px-2 py-0.5 text-xs dark:bg-slate-800">{tech}</li>
+          ))}
         </ul>
       </li>
     ))}

@@ -1,15 +1,18 @@
 ---
 const grupos = [
-  { titulo: "Backend", items: ["PHP", "Laravel", "MySQL"] },
-  { titulo: "Frontend", items: ["React", "Inertia.js", "Vue.js", "Astro", "Tailwind", "Bootstrap", "jQuery"] },
-  { titulo: "Herramientas", items: ["Git", "GitHub", "Docker", "Cloudflare Pages"] },
+  { titulo: "Backend", items: ["C#", ".NET / ASP.NET Core", "PHP", "Laravel", "Entity Framework", "ADO.NET", "VB.NET"] },
+  { titulo: "Frontend", items: ["React", "Inertia.js", "Angular", "Vue.js", "Astro", "JavaScript", "HTML5", "CSS3", "Tailwind", "Bootstrap", "jQuery"] },
+  { titulo: "Bases de datos", items: ["SQL Server", "MySQL", "LINQ"] },
+  { titulo: "APIs e integraciones", items: ["REST", "SOAP", "WhatsApp Business API", "Facturación CFDI", "Web Scraping"] },
+  { titulo: "Herramientas", items: ["Git", "GitHub", "GitLab", "Visual Studio", "Docker", "Cloudflare"] },
+  { titulo: "Arquitectura y metodología", items: ["MVC", "3 capas", "SOA", "Scrum / Agile"] },
 ];
 ---
 
 <section id="stack" class="py-16">
   <h2 class="text-2xl font-bold">Stack</h2>
 
-  <div class="mt-6 grid gap-6 sm:grid-cols-3">
+  <div class="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
     {grupos.map((grupo) => (
       <div>
         <h3 class="text-sm font-semibold uppercase tracking-wide text-slate-500">{grupo.titulo}</h3>
