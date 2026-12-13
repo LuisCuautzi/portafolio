@@ -1,8 +1,16 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { getCollection } from "astro:content";
+
+const proyectos = await getCollection("proyectos");
 ---
 
 <Layout title="Gerardo | Desarrollador web">
   <h1 class="text-4xl font-bold">Hola, soy Gerardo 👋</h1>
-  <p class="mt-4 text-slate-600 dark:text-slate-400">Aquí va a ir mi portafolio.</p>
+
+  <ul class="mt-8 space-y-2">
+    {proyectos.map((p) => (
+      <li>{p.data.titulo} — {p.data.stack.join(", ")}</li>
+    ))}
+  </ul>
 </Layout>
